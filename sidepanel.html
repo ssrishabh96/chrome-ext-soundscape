@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundScape</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo-icon">🎵</span>
+      <h1 class="app-title">SoundScape</h1>
+    </div>
+    <div class="header-right">
+      <button id="statsBtn" class="icon-btn" title="Listening Stats" aria-label="View listening statistics">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      </button>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Open settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Visualizer Canvas -->
+  <div class="visualizer-container" id="visualizerContainer">
+    <canvas id="visualizerCanvas" aria-hidden="true"></canvas>
+    <div class="visualizer-overlay">
+      <button id="masterPlayBtn" class="master-play-btn" aria-label="Toggle playback">
+        <svg id="playIcon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg id="pauseIcon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Master Volume -->
+  <div class="master-volume">
+    <label for="masterVolume" class="volume-label">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <span>Master</span>
+    </label>
+    <input type="range" id="masterVolume" min="0" max="100" value="70" class="volume-slider" aria-label="Master volume">
+    <span id="masterVolumeValue" class="volume-value">70%</span>
+  </div>
+
+  <!-- Presets Section -->
+  <section class="section presets-section">
+    <div class="section-header">
+      <h2 class="section-title">Presets</h2>
+      <button id="savePresetBtn" class="text-btn" title="Save current mix as preset">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Mix
+      </button>
+    </div>
+    <div id="presetGrid" class="preset-grid" role="radiogroup" aria-label="Sound presets"></div>
+  </section>
+
+  <!-- Sound Mixer -->
+  <section class="section mixer-section">
+    <div class="section-header">
+      <h2 class="section-title">Sound Mixer</h2>
+      <button id="resetMixerBtn" class="text-btn" title="Reset all sounds">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Reset
+      </button>
+    </div>
+    <div id="soundMixer" class="sound-mixer"></div>
+  </section>
+
+  <!-- Timer -->
+  <section class="section timer-section">
+    <div class="section-header">
+      <h2 class="section-title">Sleep Timer</h2>
+      <span id="timerDisplay" class="timer-display"></span>
+    </div>
+    <div id="timerGrid" class="timer-grid">
+      <button class="timer-btn" data-minutes="15">15m</button>
+      <button class="timer-btn" data-minutes="30">30m</button>
+      <button class="timer-btn" data-minutes="45">45m</button>
+      <button class="timer-btn" data-minutes="60">1h</button>
+      <button class="timer-btn" data-minutes="90">1.5h</button>
+      <button class="timer-btn" data-minutes="120">2h</button>
+      <button class="timer-btn timer-cancel hidden" id="timerCancelBtn" data-minutes="0">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Stats Modal -->
+  <div id="statsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Listening statistics">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Listening Stats</h2>
+        <button class="modal-close" aria-label="Close stats">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="statMinutes">0</div>
+            <div class="stat-label">Minutes Listened</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statSessions">0</div>
+            <div class="stat-label">Sessions Started</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statDays">0</div>
+            <div class="stat-label">Days Active</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statAvg">0</div>
+            <div class="stat-label">Avg Min / Session</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label for="fadeInSetting">Fade In (seconds)</label>
+          <input type="number" id="fadeInSetting" min="0" max="30" value="2" class="setting-input">
+        </div>
+        <div class="setting-row">
+          <label for="fadeOutSetting">Fade Out (seconds)</label>
+          <input type="number" id="fadeOutSetting" min="0" max="30" value="3" class="setting-input">
+        </div>
+        <div class="setting-row">
+          <label for="visualizerToggle">Show Visualizer</label>
+          <label class="switch">
+            <input type="checkbox" id="visualizerToggle" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <label for="themeSetting">Theme</label>
+          <select id="themeSetting" class="setting-select">
+            <option value="auto">System Default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Preset Modal -->
+  <div id="savePresetModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Save preset">
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h2>Save Custom Preset</h2>
+        <button class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label for="presetNameInput">Name</label>
+          <input type="text" id="presetNameInput" class="setting-input" placeholder="My Mix" maxlength="30">
+        </div>
+        <div class="setting-row">
+          <label for="presetIconInput">Icon (emoji)</label>
+          <input type="text" id="presetIconInput" class="setting-input" value="🎶" maxlength="2">
+        </div>
+        <button id="savePresetConfirmBtn" class="primary-btn">Save Preset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Banner -->
+  <div id="reviewBanner" class="review-banner hidden">
+    <p>Enjoying SoundScape? ⭐ A review helps others discover it!</p>
+    <div class="review-actions">
+      <a href="https://chrome.google.com/webstore" target="_blank" class="review-link">Rate it</a>
+      <button id="dismissReview" class="review-dismiss">Not now</button>
+    </div>
+  </div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

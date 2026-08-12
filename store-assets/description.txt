@@ -1,0 +1,107 @@
+SoundScape: Ambient Sound Generator — Focus & Relax with Procedural Audio
+
+Transform your browser into a personal sound sanctuary. SoundScape generates ambient sounds entirely on your device using the Web Audio API — no audio files, no streaming, no internet required. Mix 12 unique sounds, save custom presets, and set sleep timers. 100% private.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎵 12 AMBIENT SOUNDS — ALL PROCEDURALLY GENERATED
+
+Every sound is created mathematically in your browser:
+
+🌧️ Rain — Filtered noise with rhythmic amplitude modulation
+🌊 Ocean Waves — Brown noise with sine-wave rhythm for realistic waves
+💨 Wind — Sweeping filters with gusting modulation and whistling
+⛈️ Thunder — Deep rumbling with low-frequency oscillators
+🐦 Birds — Multi-voice sine oscillators with chirp patterns
+🦗 Crickets — High-frequency pulsing with rapid amplitude modulation
+🏞️ Stream — Flowing water with babbling splash layers
+🔥 Fireplace — Crackling pops over warm brown noise base
+☕ Coffee Shop — Layered chatter, room tone, dish clinks, espresso hiss
+📡 White Noise — Pure random signal
+🩷 Pink Noise — Equal energy per octave (Voss-McCartney algorithm)
+🟤 Brown Noise — Brownian motion random walk
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎛️ POWERFUL SOUND MIXER
+
+• Individual volume sliders for all 12 sounds
+• Mix unlimited combinations simultaneously
+• Visual indicators show which sounds are active
+• Reset all sounds with one click
+• Changes take effect in real-time
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 8 CURATED PRESETS + CUSTOM PRESETS
+
+Built-in presets for every mood:
+• 🎯 Deep Focus — Brown noise + gentle rain
+• 🌊 Relax — Ocean waves with soft wind
+• 🌙 Sleep — Pink noise, rain, and crickets
+• 🌲 Forest Walk — Birds, wind, and stream
+• ☕ Coffee Shop — Café ambiance
+• ⛈️ Thunderstorm — Rain, thunder, wind
+• 🔥 Cozy Fireplace — Crackling fire
+• 📡 White Noise — Pure masking
+
+Save your own mixes as custom presets with a name and emoji!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ SLEEP TIMER
+
+Set and forget. Choose from 15m, 30m, 45m, 1h, 1.5h, or 2h. Live countdown in the panel. Playback auto-stops when time's up.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 REAL-TIME VISUALIZER
+
+Beautiful frequency visualizer with gradient bars that respond to your sound mix in real-time. Can be toggled off in settings.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔒 100% PRIVATE — ZERO NETWORK REQUESTS
+
+Unlike other ambient sound extensions that stream audio from servers:
+• All sounds generated on-device using Web Audio API
+• No audio files downloaded or streamed
+• No analytics, tracking, or telemetry
+• No data ever leaves your browser
+• Works offline — no internet required
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⌨️ KEYBOARD SHORTCUTS
+
+• Alt+S — Toggle playback
+• Alt+P — Cycle through presets
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ CUSTOMIZABLE SETTINGS
+
+• Adjustable fade in/out duration
+• Visualizer on/off toggle
+• Theme: System Default, Light, or Dark
+• Full dark mode support
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ACCESSIBILITY
+
+• Full ARIA roles and labels
+• Keyboard navigable (Tab, Enter, Space)
+• Focus rings for keyboard users
+• Reduced motion support
+• Text labels on all controls (never color-only)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PERMISSIONS — MINIMAL & TRANSPARENT
+
+• sidePanel — Display the mixer alongside your browsing
+• storage — Save your presets and settings locally
+• alarms — Power the sleep timer
+
+No host permissions. No access to your browsing data. No access to any website content.

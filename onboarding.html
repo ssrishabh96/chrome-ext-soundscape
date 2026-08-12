@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to SoundScape</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding-container">
+    <!-- Step 1: Welcome -->
+    <div class="step active" id="step1">
+      <div class="step-content">
+        <div class="hero-icon">🎵</div>
+        <h1>Welcome to SoundScape</h1>
+        <p class="subtitle">Your personal ambient sound generator — entirely in your browser</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-icon">🌧️</span>
+            <div>
+              <strong>12 Ambient Sounds</strong>
+              <p>Rain, ocean, forest, fireplace, café & more</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🎛️</span>
+            <div>
+              <strong>Mix & Customize</strong>
+              <p>Combine sounds with individual volume controls</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔒</span>
+            <div>
+              <strong>100% Private</strong>
+              <p>All sounds generated on your device — no internet needed</p>
+            </div>
+          </div>
+        </div>
+        <button class="primary-btn" onclick="nextStep()">Get Started</button>
+      </div>
+    </div>
+
+    <!-- Step 2: How it works -->
+    <div class="step" id="step2">
+      <div class="step-content">
+        <div class="hero-icon">🔊</div>
+        <h1>Procedural Audio Magic</h1>
+        <p class="subtitle">Every sound is generated mathematically using the Web Audio API — no audio files are downloaded or streamed</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-icon">📡</span>
+            <div>
+              <strong>Noise Generators</strong>
+              <p>White, pink, and brown noise — scientifically generated</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🌊</span>
+            <div>
+              <strong>Nature Simulation</strong>
+              <p>Oscillators and filters create realistic rain, ocean, wind</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⏱️</span>
+            <div>
+              <strong>Sleep Timer</strong>
+              <p>Set a timer to auto-stop — perfect for falling asleep</p>
+            </div>
+          </div>
+        </div>
+        <button class="primary-btn" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Permissions -->
+    <div class="step" id="step3">
+      <div class="step-content">
+        <div class="hero-icon">🛡️</div>
+        <h1>Your Privacy Matters</h1>
+        <p class="subtitle">SoundScape requires minimal permissions</p>
+        <div class="permissions-list">
+          <div class="permission-item">
+            <span class="permission-icon granted">✓</span>
+            <div>
+              <strong>Side Panel</strong>
+              <p>To display the sound mixer alongside your browsing</p>
+            </div>
+          </div>
+          <div class="permission-item">
+            <span class="permission-icon granted">✓</span>
+            <div>
+              <strong>Storage</strong>
+              <p>To save your presets, settings, and listening stats locally</p>
+            </div>
+          </div>
+          <div class="permission-item">
+            <span class="permission-icon granted">✓</span>
+            <div>
+              <strong>Alarms</strong>
+              <p>To power the sleep timer functionality</p>
+            </div>
+          </div>
+        </div>
+        <div class="privacy-note">
+          <p>🚫 No network requests • 🚫 No data collection • 🚫 No tracking</p>
+          <p>Everything runs 100% on your device.</p>
+        </div>
+        <button class="primary-btn" onclick="finishOnboarding()">Start Listening →</button>
+      </div>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="step-dots">
+      <span class="dot active" data-step="1"></span>
+      <span class="dot" data-step="2"></span>
+      <span class="dot" data-step="3"></span>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>
