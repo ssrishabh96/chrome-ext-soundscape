@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundScape</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">🎧</span>
+        <h1>SoundScape</h1>
+      </div>
+      <p class="tagline">Ambient sounds for focus & calm</p>
+    </header>
+
+    <div class="master-controls">
+      <button id="playPause" class="play-btn" title="Play/Pause All">
+        <svg id="playIcon" viewBox="0 0 24 24" width="28" height="28"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" width="28" height="28" style="display:none"><rect x="5" y="3" width="4" height="18" fill="currentColor"/><rect x="15" y="3" width="4" height="18" fill="currentColor"/></svg>
+      </button>
+      <div class="master-volume">
+        <label>Master</label>
+        <input type="range" id="masterVolume" min="0" max="100" value="50">
+        <span id="masterVolumeVal">50%</span>
+      </div>
+    </div>
+
+    <div class="timer-section">
+      <label>Timer</label>
+      <div class="timer-buttons">
+        <button class="timer-btn" data-minutes="0">Off</button>
+        <button class="timer-btn" data-minutes="15">15m</button>
+        <button class="timer-btn" data-minutes="30">30m</button>
+        <button class="timer-btn" data-minutes="60">1h</button>
+        <button class="timer-btn" data-minutes="120">2h</button>
+      </div>
+      <div id="timerDisplay" class="timer-display" style="display:none">
+        <span id="timerCountdown">--:--</span>
+      </div>
+    </div>
+
+    <div class="sounds-grid">
+      <div class="sound-card" data-sound="rain">
+        <div class="sound-emoji">🌧️</div>
+        <div class="sound-name">Rain</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="whitenoise">
+        <div class="sound-emoji">📡</div>
+        <div class="sound-name">White Noise</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="campfire">
+        <div class="sound-emoji">🔥</div>
+        <div class="sound-name">Campfire</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="ocean">
+        <div class="sound-emoji">🌊</div>
+        <div class="sound-name">Ocean</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="wind">
+        <div class="sound-emoji">💨</div>
+        <div class="sound-name">Wind</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="cafe">
+        <div class="sound-emoji">☕</div>
+        <div class="sound-name">Café</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="thunder">
+        <div class="sound-emoji">⛈️</div>
+        <div class="sound-name">Thunder</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="birds">
+        <div class="sound-emoji">🐦</div>
+        <div class="sound-name">Birds</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+      <div class="sound-card" data-sound="creek">
+        <div class="sound-emoji">🏞️</div>
+        <div class="sound-name">Creek</div>
+        <input type="range" class="sound-volume" min="0" max="100" value="0">
+      </div>
+    </div>
+
+    <div class="presets-section">
+      <label>Presets</label>
+      <div class="preset-buttons">
+        <button class="preset-btn" data-preset="focus">🎯 Focus</button>
+        <button class="preset-btn" data-preset="relax">🧘 Relax</button>
+        <button class="preset-btn" data-preset="sleep">😴 Sleep</button>
+        <button class="preset-btn" data-preset="nature">🌿 Nature</button>
+      </div>
+    </div>
+
+    <footer>
+      <span class="credit">SoundScape v1.0 • All sounds generated locally</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

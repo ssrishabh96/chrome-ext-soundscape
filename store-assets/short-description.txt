@@ -1,1 +1,0 @@
-Generate ambient sounds (rain, ocean, forest, fireplace, coffee shop, white/pink/brown noise) in your browser. Mix, save presets, set sleep timers. 100% private — zero network requests.
